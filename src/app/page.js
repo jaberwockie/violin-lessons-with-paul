@@ -1,71 +1,47 @@
 "use client";
+
 import { useState } from "react";
 
-const reviews = [
-  { src: "/review9.jpg", label: "Violin Student" },
-  { src: "/review1.jpg", label: "Violin Student" },
-  { src: "/review7.jpg", label: "Violin Student" },
-  { src: "/review8.jpg", label: "Violin Student" },
-  { src: "/review2.jpg", label: "Composition Client" },
-  { src: "/review3.jpg", label: "Composition Client" },
-  { src: "/review4.jpg", label: "Composition Client" },
-  { src: "/review5.jpg", label: "Composition Client" },
-  { src: "/review6.jpg", label: "Composition Client" },
-];
-
-function TestimonialsCarousel() {
-  const [current, setCurrent] = useState(0);
-  const go = (n) => setCurrent((n + reviews.length) % reviews.length);
-
-  return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-4 w-full">
-        <button
-          onClick={() => go(current - 1)}
-          aria-label="Previous review"
-          className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-50 transition-colors text-xl"
-        >
-          ‹
-        </button>
-
-        <div className="flex-1 rounded-2xl overflow-hidden border border-gray-100 bg-white">
-          <img
-            src={reviews[current].src}
-            alt={`Review from ${reviews[current].label}`}
-            className="w-full object-contain max-h-[480px]"
-          />
-        </div>
-
-        <button
-          onClick={() => go(current + 1)}
-          aria-label="Next review"
-          className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-50 transition-colors text-xl"
-        >
-          ›
-        </button>
-      </div>
-
-      <p className="text-sm text-[#888884] font-sans">— {reviews[current].label}</p>
-
-      <div className="flex gap-2">
-        {reviews.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => go(i)}
-            className="w-2 h-2 rounded-full transition-colors"
-            style={{ background: i === current ? "#27b56e" : "#d1d1cd" }}
-            aria-label={`Go to review ${i + 1}`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
+  const [lightbox, setLightbox] = useState(null);
+
+  const testimonials = [
+    { src: "/review1.jpg", label: "Violin Student" },
+    { src: "/review7.jpg", label: "Violin Student" },
+    { src: "/review8.jpg", label: "Violin Student" },
+    { src: "/review2.jpg", label: "Composition Client" },
+    { src: "/review3.jpg", label: "Composition Client" },
+    { src: "/review4.jpg", label: "Composition Client" },
+    { src: "/review5.jpg", label: "Composition Client" },
+    { src: "/review6.jpg", label: "Composition Client" },
+  ];
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18]">
-
+      {/* Lightbox Modal */}
+{lightbox && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    onClick={() => setLightbox(null)}
+  >
+    <div
+      className="relative max-w-2xl w-full"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        onClick={() => setLightbox(null)}
+        className="absolute -top-10 right-0 text-white text-sm font-sans hover:text-gray-300 transition-colors"
+      >
+        ✕ Close
+      </button>
+      <img
+        src={lightbox.src}
+        alt={`Review from ${lightbox.label}`}
+        className="rounded-xl w-full object-contain max-h-[85vh]"
+      />
+      <p className="mt-3 text-sm text-white/60 font-sans text-center">— {lightbox.label}</p>
+    </div>
+  </div>
+)}
       {/* Hero Section */}
       <section className="min-h-screen flex flex-col justify-center items-center text-center px-6">
         <p className="text-xs uppercase tracking-widest text-[#28a066] mb-4 font-sans">
@@ -148,7 +124,7 @@ export default function Home() {
             Online Lessons
           </h2>
           <p className="text-base text-[#5a5a56] font-sans text-center mb-10 leading-relaxed">
-            Lessons are 45 minutes long and conducted via Google Meet. Once we agree on a time, I'll share a link you can bookmark for every session. Payments are made in advance, either per session or in a set of four.
+            Lessons are 45 minutes long and conducted via Google Meet. Once we agree on a time, I'll share a link you can bookmark for every session. Payments are made in advance, either per session or for a set of four.
           </p>
 
           <div className="bg-[#f8f7f4] border border-[#deded8] rounded-2xl p-6 md:p-8">
@@ -189,41 +165,69 @@ export default function Home() {
               About Me
             </h2>
             <div className="text-lg leading-relaxed space-y-6 text-gray-700">
-              <p className="text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto">
-                Greetings! future violinist,
-              </p>
-              <p>
-                My name is Paul Lazarus, and I've been playing the violin for over 14 years now.
-              </p>
-              <p>
-                During this journey, I've had the honour of studying under many experienced violinists, most notably the respected pedagogue{" "}
-                <a
-                  href="https://www.youtube.com/@JoyLeeViolin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#c6a75e] underline hover:opacity-80"
-                >
-                  Joy Lee
-                </a>.
-              </p>
-              <p>
-                Although I have a master's degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
-              </p>
-              <p>
-                I've performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
+
+        <p className="text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto">
+          Greetings! future violinist,
+        </p>
+
+        <p>
+          My name is Paul Lazarus, and I've been playing the violin for over 14 years now.
+        </p>
+
+        <p>
+          During this journey, I’ve had the honour of studying under many experienced violinists, most notably the respected pedagogue{" "}
+          <a
+            href="https://www.youtube.com/@JoyLeeViolin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#c6a75e] underline hover:opacity-80"
+          >
+            Joy Lee
+          </a>.
+        </p>
+
+        <p>
+          Although I have a master's degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
+        </p>
+
+        <p>
+          I’ve performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
+         {/* Testimonials */}
       <section className="py-20 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-serif mb-12">
             What Students and Clients Say
           </h2>
-          <TestimonialsCarousel />
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map(({ src, label }) => (
+              <div
+                key={src}
+                className="cursor-pointer group"
+                onClick={() => setLightbox({ src, label })}
+              >
+                <div className="relative overflow-hidden rounded-xl">
+                  <img
+                    src={src}
+                    alt={`Review from ${label}`}
+                    className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 text-[#1a1a18] text-xs font-sans font-medium px-3 py-1.5 rounded-full">
+                      Click to enlarge
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm text-[#888884] font-sans">— {label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
