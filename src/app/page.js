@@ -6,6 +6,7 @@ export default function Home() {
   const [lightbox, setLightbox] = useState(null);
 
   const testimonials = [
+    { src: "/review9.jpg", label: "Violin Student" },
     { src: "/review1.jpg", label: "Violin Student" },
     { src: "/review7.jpg", label: "Violin Student" },
     { src: "/review8.jpg", label: "Violin Student" },
