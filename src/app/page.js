@@ -1,3 +1,67 @@
+"use client";
+import { useState } from "react";
+
+const reviews = [
+  { src: "/review9.jpg", label: "Violin Student" },
+  { src: "/review1.jpg", label: "Violin Student" },
+  { src: "/review7.jpg", label: "Violin Student" },
+  { src: "/review8.jpg", label: "Violin Student" },
+  { src: "/review2.jpg", label: "Composition Client" },
+  { src: "/review3.jpg", label: "Composition Client" },
+  { src: "/review4.jpg", label: "Composition Client" },
+  { src: "/review5.jpg", label: "Composition Client" },
+  { src: "/review6.jpg", label: "Composition Client" },
+];
+
+function TestimonialsCarousel() {
+  const [current, setCurrent] = useState(0);
+  const go = (n) => setCurrent((n + reviews.length) % reviews.length);
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex items-center gap-4 w-full">
+        <button
+          onClick={() => go(current - 1)}
+          aria-label="Previous review"
+          className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-50 transition-colors text-xl"
+        >
+          ‹
+        </button>
+
+        <div className="flex-1 rounded-2xl overflow-hidden border border-gray-100 bg-white">
+          <img
+            src={reviews[current].src}
+            alt={`Review from ${reviews[current].label}`}
+            className="w-full object-contain max-h-[480px]"
+          />
+        </div>
+
+        <button
+          onClick={() => go(current + 1)}
+          aria-label="Next review"
+          className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-50 transition-colors text-xl"
+        >
+          ›
+        </button>
+      </div>
+
+      <p className="text-sm text-[#888884] font-sans">— {reviews[current].label}</p>
+
+      <div className="flex gap-2">
+        {reviews.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => go(i)}
+            className="w-2 h-2 rounded-full transition-colors"
+            style={{ background: i === current ? "#27b56e" : "#d1d1cd" }}
+            aria-label={`Go to review ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18]">
@@ -125,33 +189,28 @@ export default function Home() {
               About Me
             </h2>
             <div className="text-lg leading-relaxed space-y-6 text-gray-700">
-
-        <p className="text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto">
-          Greetings! future violinist,
-        </p>
-
-        <p>
-          My name is Paul Lazarus, and I've been playing the violin for over 14 years now.
-        </p>
-
-        <p>
-          During this journey, I’ve had the honour of studying under many experienced violinists, most notably the respected pedagogue{" "}
-          <a
-            href="https://www.youtube.com/@JoyLeeViolin"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#c6a75e] underline hover:opacity-80"
-          >
-            Joy Lee
-          </a>.
-        </p>
-
-        <p>
-          Although I have a master's degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
-        </p>
-
-        <p>
-          I’ve performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
+              <p className="text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto">
+                Greetings! future violinist,
+              </p>
+              <p>
+                My name is Paul Lazarus, and I've been playing the violin for over 14 years now.
+              </p>
+              <p>
+                During this journey, I've had the honour of studying under many experienced violinists, most notably the respected pedagogue{" "}
+                <a
+                  href="https://www.youtube.com/@JoyLeeViolin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#c6a75e] underline hover:opacity-80"
+                >
+                  Joy Lee
+                </a>.
+              </p>
+              <p>
+                Although I have a master's degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
+              </p>
+              <p>
+                I've performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
               </p>
             </div>
           </div>
@@ -160,32 +219,11 @@ export default function Home() {
 
       {/* Testimonials */}
       <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-serif mb-12">
             What Students and Clients Say
           </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { src: "/review1.jpg", label: "Violin Student" },
-              { src: "/review7.jpg", label: "Violin Student" },
-              { src: "/review8.jpg", label: "Violin Student" },
-              { src: "/review2.jpg", label: "Composition Client" },
-              { src: "/review3.jpg", label: "Composition Client" },
-              { src: "/review4.jpg", label: "Composition Client" },
-              { src: "/review5.jpg", label: "Composition Client" },
-              { src: "/review6.jpg", label: "Composition Client" },
-            ].map(({ src, label }) => (
-              <div key={src}>
-                <img
-                  src={src}
-                  alt={`Review from ${label}`}
-                  className="rounded-xl w-full object-cover"
-                />
-                <p className="mt-3 text-sm text-[#888884] font-sans">— {label}</p>
-              </div>
-            ))}
-          </div>
+          <TestimonialsCarousel />
         </div>
       </section>
 
