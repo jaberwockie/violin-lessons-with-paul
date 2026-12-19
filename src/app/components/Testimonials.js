@@ -4,15 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 
 const testimonials = [
-  { src: "/review9.jpg", label: "Violin Student" },
-  { src: "/review1.jpg", label: "Violin Student" },
-  { src: "/review7.jpg", label: "Violin Student" },
-  { src: "/review8.jpg", label: "Violin Student" },
-  { src: "/review2.jpg", label: "Composition Client" },
-  { src: "/review3.jpg", label: "Composition Client" },
-  { src: "/review4.jpg", label: "Composition Client" },
-  { src: "/review5.jpg", label: "Composition Client" },
-  { src: "/review6.jpg", label: "Composition Client" },
+  { src: "/review9.jpg", width: 1316, height: 815, label: "Violin Student" },
+  { src: "/review1.jpg", width: 1527, height: 569, label: "Violin Student" },
+  { src: "/review7.jpg", width: 1534, height: 473, label: "Violin Student" },
+  { src: "/review8.jpg", width: 1513, height: 467, label: "Violin Student" },
+  { src: "/review2.jpg", width: 991, height: 140, label: "Composition Client" },
+  { src: "/review3.jpg", width: 1052, height: 120, label: "Composition Client" },
+  { src: "/review4.jpg", width: 986, height: 122, label: "Composition Client" },
+  { src: "/review5.jpg", width: 1031, height: 204, label: "Composition Client" },
+  { src: "/review6.jpg", width: 1018, height: 196, label: "Composition Client" },
 ];
 
 export default function Testimonials() {
@@ -54,20 +54,21 @@ export default function Testimonials() {
         )}
 
         <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map(({ src, label }) => (
+          {testimonials.map(({ src, width, height, label }) => (
             <button
               key={src}
               type="button"
               onClick={() => setLightbox({ src, label })}
               className="cursor-pointer group text-left"
             >
-              <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
+              <div className="relative overflow-hidden rounded-xl">
                 <Image
                   src={src}
                   alt={`Review from ${label}`}
-                  fill
+                  width={width}
+                  height={height}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.02]"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
                   <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 text-[#1a1a18] text-xs font-sans font-medium px-3 py-1.5 rounded-full">
