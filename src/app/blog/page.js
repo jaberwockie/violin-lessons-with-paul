@@ -5,7 +5,11 @@ import Link from "next/link";
 //  then create a matching file at /pages/blog/[slug].js
 // ============================================================
 
+import publisherPosts from "./publisher-posts.json";
+// Posts added with Website Publisher
+
 const POSTS = [
+  ...publisherPosts,
 
   {
   slug: "astral-travelling-technique",
