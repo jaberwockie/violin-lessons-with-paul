@@ -57,6 +57,8 @@ First, find a suitable scale routine like Carl Flesch (*Note the gentleman with 
 3. Progressive notes slurs
 4. Rhythm combinations
 5. Verifying intonation through interval checks (double stopping the A notes on E string against your open A for an Octave interval, etc)
+
+Train the ear itself with [the recording-based perception exercise](/blog/astral-travelling-technique).
 6. Playing scales against a Cello drone from against the root note of the scale (G note for a G Major Scale) 
 7. Verifying same note intonation on different strings at different positions
 8. Ensuring your shifts never mess up intonation around the shifted notes
@@ -125,6 +127,16 @@ export default function BlogPost() {
             {post.title}
           </h1>
           <p className="text-lg text-[#5a5a56] font-sans">{post.excerpt}</p>
+          <p className="mt-4 text-sm text-[#5a5a56] font-sans">
+            By{" "}
+            <a
+              href="/#about"
+              className="underline underline-offset-2 hover:text-[#27b56e] transition-colors"
+            >
+              Paul Lazarus
+            </a>{" "}
+            · violin teacher and composer
+          </p>
         </div>
       </section>
 
@@ -176,6 +188,30 @@ export default function BlogPost() {
           </ReactMarkdown>
         </div>
       </article>
+
+      <section className="py-12 px-6 border-t border-[#deded8]">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-xl font-serif mb-4">Related articles</h2>
+          <ul className="space-y-2">
+            <li>
+              <a
+                href="/blog/start-practicing-the-violin-with-your-ears"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Start Listening To Great Violinists if You Want To Progress Faster
+              </a>
+            </li>
+            <li>
+              <a
+                href="/blog/astral-travelling-technique"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Start Astral Travelling for Better Musical Perception
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="py-12 px-6 border-t border-[#deded8] text-center">
         <a

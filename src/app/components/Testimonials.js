@@ -97,7 +97,7 @@ export default function Testimonials() {
                   </span>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-[#888884] font-sans">— {label}</p>
+              <p className="mt-3 text-sm text-[#5a5a56] font-sans">— {label}</p>
             </button>
           ))}
         </div>

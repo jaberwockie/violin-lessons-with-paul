@@ -61,6 +61,16 @@ export default function BlogPost() {
             {post.title}
           </h1>
           <p className="text-lg text-[#5a5a56] font-sans">{post.excerpt}</p>
+          <p className="mt-4 text-sm text-[#5a5a56] font-sans">
+            By{" "}
+            <a
+              href="/#about"
+              className="underline underline-offset-2 hover:text-[#27b56e] transition-colors"
+            >
+              Paul Lazarus
+            </a>{" "}
+            · violin teacher and composer
+          </p>
         </div>
       </section>
 
@@ -108,6 +118,30 @@ export default function BlogPost() {
           </ReactMarkdown>
         </div>
       </article>
+
+      <section className="py-12 px-6 border-t border-[#deded8]">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-xl font-serif mb-4">Related articles</h2>
+          <ul className="space-y-2">
+            <li>
+              <a
+                href="/blog/why-don't-I-sound-like-the-pros"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Why Don't You Sound Like A Pro Yet?
+              </a>
+            </li>
+            <li>
+              <a
+                href="/blog/astral-travelling-technique"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Start Astral Travelling for Better Musical Perception
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="py-12 px-6 border-t border-[#deded8] text-center">
         <a

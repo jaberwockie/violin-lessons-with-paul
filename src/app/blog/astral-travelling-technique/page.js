@@ -24,7 +24,7 @@ When you listen back to it, you will notice a gap between what you think you sou
 
 This is also why many violinists find themselves cringing hard at how they sound in recordings. Despite the violin not being a part of our physical body, it makes physical contact with your skull via the left side of your jaw. 
 
-As such, your perception of how you play is quite similar to your flawed perception of your own voice. 
+As such, your perception of how you play is quite similar to your flawed perception of your own voice. If you want to train that ear further, [start listening to great violinists](/blog/start-practicing-the-violin-with-your-ears). 
 
 The crude solution to this perception lag is to constantly record yourself and aim to iron out the differences. However, it is possible to reach a sort of real-time, biofeedback experience via the concept of astral travelling. 
 
@@ -116,6 +116,16 @@ export default function BlogPost() {
             {post.title}
           </h1>
           <p className="text-lg text-[#5a5a56] font-sans">{post.excerpt}</p>
+          <p className="mt-4 text-sm text-[#5a5a56] font-sans">
+            By{" "}
+            <a
+              href="/#about"
+              className="underline underline-offset-2 hover:text-[#27b56e] transition-colors"
+            >
+              Paul Lazarus
+            </a>{" "}
+            · violin teacher and composer
+          </p>
         </div>
       </section>
 
@@ -167,6 +177,30 @@ export default function BlogPost() {
           </ReactMarkdown>
         </div>
       </article>
+
+      <section className="py-12 px-6 border-t border-[#deded8]">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-xl font-serif mb-4">Related articles</h2>
+          <ul className="space-y-2">
+            <li>
+              <a
+                href="/blog/start-practicing-the-violin-with-your-ears"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Start Listening To Great Violinists if You Want To Progress Faster
+              </a>
+            </li>
+            <li>
+              <a
+                href="/blog/why-don't-I-sound-like-the-pros"
+                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+              >
+                Why Don't You Sound Like A Pro Yet?
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="py-12 px-6 border-t border-[#deded8] text-center">
         <a

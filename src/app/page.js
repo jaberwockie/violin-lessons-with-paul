@@ -34,6 +34,51 @@ const jsonLd = {
       ],
     },
     {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How long is each violin lesson?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Lessons are 45 minutes long and conducted via Google Meet.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you teach complete beginners?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Lessons are for students 13 and above, and complete beginners start from scratch.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What do I need for an online lesson?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A tuned violin, good lighting, a laptop or large-screen tablet, space to play freely, and a camera that shows your upper body and arms.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do payments work?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Payments are made in advance, either per session or for a set of four.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is the first lesson free?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, the first lesson is completely free with no commitment required.",
+          },
+        },
+      ],
+    },
+    {
       "@type": "Service",
       name: "Online violin lessons",
       serviceType: "Violin lessons",
@@ -175,12 +220,56 @@ export default function Home() {
                 p: ({ node, children }) => <p className={node.position?.start.line === 1 ? "text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto" : undefined}>{children}</p>,
                 a: (props) => <a href={props.href} target="_blank" rel="noopener noreferrer" className="text-[#c6a75e] underline hover:opacity-80">{props.children}</a>,
               }}>{home.bio}</ReactMarkdown>
+              <ul className="mt-6 space-y-2 text-sm text-[#5a5a56] font-sans">
+                <li>MA in Psychology; years in mental health before going full-time</li>
+                <li>Studied with the pedagogue Joy Lee</li>
+                <li>14+ years playing; full-time violinist, composer and writer</li>
+                <li>Performed at weddings, private events and charity concerts</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       <Testimonials />
+
+      {/* FAQ */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-serif mb-10 text-center">
+            Common Questions
+          </h2>
+          <div className="space-y-8">
+            {[
+              {
+                q: "How long is each lesson?",
+                a: "45 minutes, conducted via Google Meet. Once we agree on a time, you get a link you can bookmark for every session.",
+              },
+              {
+                q: "Do you teach complete beginners?",
+                a: "Yes. Lessons are for students 13 and above, and complete beginners start from scratch. Some experience is welcome too.",
+              },
+              {
+                q: "What do I need for an online lesson?",
+                a: "A tuned violin, good lighting, a laptop or large-screen tablet, space to play freely, and a camera that shows your upper body and arms.",
+              },
+              {
+                q: "How do payments work?",
+                a: "Payments are made in advance, either per session or for a set of four.",
+              },
+              {
+                q: "Is the first lesson free?",
+                a: "Yes — your first lesson is completely free, with no commitment required.",
+              },
+            ].map(({ q, a }) => (
+              <div key={q}>
+                <h3 className="text-lg font-serif mb-2">{q}</h3>
+                <p className="text-base text-[#5a5a56] font-sans leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CTA Banner */}
       <section className="py-20 px-6 bg-[#27b56e]">

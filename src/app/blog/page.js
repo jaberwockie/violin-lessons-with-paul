@@ -68,7 +68,7 @@ export default function Blog() {
                   {post.tag}
                 </span>
                 <span className="text-[#deded8]">·</span>
-                <time className="text-sm text-[#888884] font-sans">
+                <time className="text-sm text-[#5a5a56] font-sans">
                   {formatDate(post.date)}
                 </time>
               </div>
