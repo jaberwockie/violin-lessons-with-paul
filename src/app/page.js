@@ -38,42 +38,42 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How long is each violin lesson?",
+          name: "Do I need to read music to start?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Lessons are 45 minutes long and conducted via Google Meet.",
+            text: "No. Most beginners can't read a note, and we build reading, ear-training and technique together from lesson one. Reading music might seem overwhelming, but it is far easier than learning an actual spoken language. It is merely a system of symbols and their meanings that you have to memorize. Thankfully, there is no grammar to worry about.",
           },
         },
         {
           "@type": "Question",
-          name: "Do you teach complete beginners?",
+          name: "Is it too late to learn violin as an adult?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Lessons are for students 13 and above, and complete beginners start from scratch.",
+            text: "No. I have taught students of all ages, and as long as they are keen to practice they are not at any major disadvantage. Some of my students started at 60+ years old and find themselves enjoying the experience. The only factor that can sometimes become an issue is little-finger flexibility; if you regularly practice certain exercises, it should be fine.",
           },
         },
         {
           "@type": "Question",
-          name: "What do I need for an online lesson?",
+          name: "What is your cancellation policy?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "A tuned violin, good lighting, a laptop or large-screen tablet, space to play freely, and a camera that shows your upper body and arms.",
+            text: "Very simple: lessons cancelled from your side with 24 hours' notice are fully compensated, and any lesson I cancel from my side is fully compensated. For unexpected moments where you cannot give 24 hours' notice, I will still compensate the lesson as long as the frequency of such cancellations stays below once in 3 months.",
           },
         },
         {
           "@type": "Question",
-          name: "How do payments work?",
+          name: "How much should I practice, and when will I feel like I'm playing?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Payments are made in advance, either per session or for a set of four.",
+            text: "The most important question of them all. The answer is not time-based but quality-based. I would rather have you practice for 5 minutes with full focus and attention to what we focused on in the lesson instead of 1 hour of playing through a practice routine. The feeling of playing develops when a few milestones are met: decent intonation or pitch accuracy, straight bowing with a clear and even tone, and basic left-hand finger fluency.",
           },
         },
         {
           "@type": "Question",
-          name: "Is the first lesson free?",
+          name: "Can I try a lesson before committing?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes, the first lesson is completely free with no commitment required.",
+            text: "Yes. Your first session is 100% free.",
           },
         },
       ],
@@ -242,24 +242,24 @@ export default function Home() {
           <div className="space-y-8">
             {[
               {
-                q: "How long is each lesson?",
-                a: "45 minutes, conducted via Google Meet. Once we agree on a time, you get a link you can bookmark for every session.",
+                q: "Do I need to read music to start?",
+                a: "No. Most beginners can't read a note, and we build reading, ear-training and technique together from lesson one. Reading music might seem overwhelming, but it is far easier than learning an actual spoken language. It is merely a system of symbols and their meanings that you have to memorize. Thankfully, there is no grammar to worry about.",
               },
               {
-                q: "Do you teach complete beginners?",
-                a: "Yes. Lessons are for students 13 and above, and complete beginners start from scratch. Some experience is welcome too.",
+                q: "Is it too late to learn violin as an adult?",
+                a: "No. I have taught students of all ages, and as long as they are keen to practice they are not at any major disadvantage. Some of my students started at 60+ years old and find themselves enjoying the experience. The only factor that can sometimes become an issue is little-finger flexibility; if you regularly practice certain exercises, it should be fine.",
               },
               {
-                q: "What do I need for an online lesson?",
-                a: "A tuned violin, good lighting, a laptop or large-screen tablet, space to play freely, and a camera that shows your upper body and arms.",
+                q: "What is your cancellation policy?",
+                a: "Very simple: lessons cancelled from your side with 24 hours' notice are fully compensated, and any lesson I cancel from my side is fully compensated. For unexpected moments where you cannot give 24 hours' notice, I will still compensate the lesson as long as the frequency of such cancellations stays below once in 3 months.",
               },
               {
-                q: "How do payments work?",
-                a: "Payments are made in advance, either per session or for a set of four.",
+                q: "How much should I practice, and when will I feel like I'm playing?",
+                a: "The most important question of them all. The answer is not time-based but quality-based. I would rather have you practice for 5 minutes with full focus and attention to what we focused on in the lesson instead of 1 hour of playing through a practice routine. The feeling of playing develops when a few milestones are met: decent intonation or pitch accuracy, straight bowing with a clear and even tone, and basic left-hand finger fluency.",
               },
               {
-                q: "Is the first lesson free?",
-                a: "Yes — your first lesson is completely free, with no commitment required.",
+                q: "Can I try a lesson before committing?",
+                a: "Yes. Your first session is 100% free.",
               },
             ].map(({ q, a }) => (
               <div key={q}>
