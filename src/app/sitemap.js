@@ -1,4 +1,4 @@
-import { POSTS } from "./blog/page";
+import POSTS from "./blog/publisher-posts.json";
 
 const base = "https://paullazarusviolin.com";
 

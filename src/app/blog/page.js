@@ -1,41 +1,15 @@
 import Link from "next/link";
 // ============================================================
 //  BLOG PAGE — Violin Lessons With Paul
-//  To add a new post: add an entry to the POSTS array below,
-//  then create a matching file at /pages/blog/[slug].js
+//  To add a new post: add an entry to publisher-posts.json
+//  (the Website Publisher does this for you), then create a
+//  matching folder at /blog/[slug]/ with page.js and post.json.
 // ============================================================
 
 import publisherPosts from "./publisher-posts.json";
 // Posts added with Website Publisher
 
-export const POSTS = [
-  ...publisherPosts,
-
-  {
-  slug: "astral-travelling-technique",
-  title: "Start Astral Travelling for Better Musical Perception",
-  date: "2025-06-15",
-  excerpt: "This is a woo-woo-free insight.",
-  tag: "Technique",
-},
-
-{
-  slug: "start-practicing-the-violin-with-your-ears",
-  title: "Start Listening To Great Violinists if You Want To Progress Faster",
-  date: "2025-06-15",
-  excerpt: "It's the biggest secret that's hiding in plain sight.",
-  tag: "Technique",
-},
-
-{
-  slug: "why-don't-I-sound-like-the-pros",
-  title: "Why Don't You Sound Like A Pro Yet?",
-  date: "2026-03-09",
-  excerpt: "40 hours a day isn't the answer.",
-  tag: "Insight"
-},
-
-];
+const POSTS = [...publisherPosts];
 
 export const metadata = {
   title: "Blog",

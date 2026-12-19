@@ -63,7 +63,9 @@ export function readNote(text, name) {
 
 function initializer(source, name) {
   const program = parse(source, { sourceType: 'module', plugins: ['jsx'] }).program;
-  return program.body.flatMap((node) => node.declarations || []).find((node) => node.id.name === name)?.init;
+  return program.body
+    .flatMap((node) => node.declarations || (node.declaration?.declarations || []))
+    .find((node) => node.id.name === name)?.init;
 }
 
 function literal(value) {
