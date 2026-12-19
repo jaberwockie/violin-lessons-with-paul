@@ -5,14 +5,14 @@ import Image from "next/image";
 
 const testimonials = [
   { src: "/review9.jpg", width: 1316, height: 815, label: "Violin Student" },
-  { src: "/review1.jpg", width: 1527, height: 569, label: "Violin Student" },
-  { src: "/review7.jpg", width: 1534, height: 473, label: "Violin Student" },
-  { src: "/review8.jpg", width: 1513, height: 467, label: "Violin Student" },
-  { src: "/review2.jpg", width: 991, height: 140, label: "Composition Client" },
-  { src: "/review3.jpg", width: 1052, height: 120, label: "Composition Client" },
-  { src: "/review4.jpg", width: 986, height: 122, label: "Composition Client" },
-  { src: "/review5.jpg", width: 1031, height: 204, label: "Composition Client" },
-  { src: "/review6.jpg", width: 1018, height: 196, label: "Composition Client" },
+  { src: "/review1.jpg", width: 1507, height: 569, label: "Violin Student" },
+  { src: "/review7.jpg", width: 1507, height: 455, label: "Violin Student" },
+  { src: "/review8.jpg", width: 1507, height: 455, label: "Violin Student" },
+  { src: "/review2.jpg", width: 983, height: 103, label: "Composition Client" },
+  { src: "/review3.jpg", width: 1017, height: 101, label: "Composition Client" },
+  { src: "/review4.jpg", width: 963, height: 101, label: "Composition Client" },
+  { src: "/review5.jpg", width: 1013, height: 191, label: "Composition Client" },
+  { src: "/review6.jpg", width: 1018, height: 190, label: "Composition Client" },
 ];
 
 export default function Testimonials() {
@@ -20,7 +20,7 @@ export default function Testimonials() {
 
   return (
     <section className="py-20 px-6 bg-white">
-      <div className="max-w-6xl mx-auto text-center">
+      <div className="max-w-7xl mx-auto text-center">
         <h2 className="text-3xl font-serif mb-12">
           What Students and Clients Say
         </h2>
@@ -53,7 +53,7 @@ export default function Testimonials() {
           </div>
         )}
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {testimonials.map(({ src, width, height, label }) => (
             <button
               key={src}
