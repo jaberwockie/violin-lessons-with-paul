@@ -64,7 +64,7 @@ export default function Blog() {
           {POSTS.map((post) => (
             <article key={post.slug} className="py-12 group">
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-xs uppercase tracking-widest text-[#27b56e] font-medium font-sans">
+                <span className="text-xs uppercase tracking-widest text-[#1e7a4c] font-medium font-sans">
                   {post.tag}
                 </span>
                 <span className="text-[#deded8]">·</span>
@@ -73,7 +73,7 @@ export default function Blog() {
                 </time>
               </div>
 
-              <h2 className="text-2xl md:text-3xl font-serif mb-3 leading-snug group-hover:text-[#27b56e] transition-colors duration-200">
+              <h2 className="text-2xl md:text-3xl font-serif mb-3 leading-snug group-hover:text-[#1e7a4c] transition-colors duration-200">
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
 
@@ -83,7 +83,7 @@ export default function Blog() {
 
               <Link
                 href={`/blog/${post.slug}`}
-                className="text-sm text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+                className="text-sm text-[#1e7a4c] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
               >
                 Read article →
               </Link>
@@ -99,7 +99,7 @@ export default function Blog() {
         </p>
         <a
           href="https://wa.me/919962448276"
-          className="bg-[#27b56e] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#22a062] transition-colors"
+          className="bg-[#1e7a4c] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#185c3a] transition-colors"
         >
           Book a Free Trial Lesson
         </a>

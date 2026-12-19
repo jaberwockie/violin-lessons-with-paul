@@ -13,7 +13,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           href="/"
-          className="font-serif text-lg text-[#1a1a18] tracking-tight hover:text-[#27b56e] transition-colors"
+          className="font-serif text-lg text-[#1a1a18] tracking-tight hover:text-[#1e7a4c] transition-colors"
         >
           Paul Lazarus · Violin
         </Link>

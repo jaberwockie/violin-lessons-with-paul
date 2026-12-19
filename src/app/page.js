@@ -108,7 +108,7 @@ export default function Home() {
         <p className="text-lg md:text-xl max-w-xl mb-10 text-[#5a5a56] font-sans leading-relaxed">{home.intro}</p>
         <a
           href={home.booking}
-          className="bg-[#27b56e] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#22a062] transition-colors"
+          className="bg-[#1e7a4c] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#185c3a] transition-colors"
         >
           Book Your Free Trial
         </a>
@@ -158,7 +158,7 @@ export default function Home() {
               "Structured practice habits",
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 font-sans text-[#1a1a18]">
-                <div className="w-2 h-2 rounded-full bg-[#27b56e] flex-shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-[#1e7a4c] flex-shrink-0" />
                 <span className="text-base">{item}</span>
               </div>
             ))}
@@ -187,7 +187,7 @@ export default function Home() {
                 "Position your camera to capture your upper body and arms.",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3 font-sans text-[#1a1a18]">
-                  <div className="w-2 h-2 rounded-full bg-[#27b56e] flex-shrink-0 mt-[7px]" />
+                  <div className="w-2 h-2 rounded-full bg-[#1e7a4c] flex-shrink-0 mt-[7px]" />
                   <span className="text-base leading-relaxed">{item}</span>
                 </div>
               ))}
@@ -272,12 +272,12 @@ export default function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className="py-20 px-6 bg-[#27b56e]">
+      <section className="py-20 px-6 bg-[#1e7a4c]">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-serif text-white mb-4">
             Ready to start?
           </h2>
-          <p className="text-white/80 font-sans text-lg mb-8">{home.offer}</p>
+          <p className="text-white font-sans text-lg mb-8">{home.offer}</p>
           <a
             href={home.booking}
             className="inline-block bg-white text-[#185c3a] px-8 py-3 rounded-lg font-sans font-medium text-base hover:bg-[#e2f5ed] transition-colors"
@@ -294,7 +294,7 @@ export default function Home() {
           Send an email to{" "}
           <a
             href={`mailto:${home.email}`}
-            className="text-[#27b56e] underline underline-offset-2 hover:text-[#185c3a] transition-colors"
+            className="text-[#1e7a4c] underline underline-offset-2 hover:text-[#185c3a] transition-colors"
           >
             {home.email}
           </a>

@@ -66,7 +66,7 @@ export default function Testimonials() {
                 alt={`Review from ${lightbox.label}`}
                 className="rounded-xl w-full object-contain max-h-[85vh]"
               />
-              <p className="mt-3 text-sm text-white/60 font-sans text-center">— {lightbox.label}</p>
+              <p className="mt-3 text-sm text-white/80 font-sans text-center">— {lightbox.label}</p>
             </div>
           </div>
         )}

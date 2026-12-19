@@ -117,7 +117,7 @@ export default function BlogPost() {
       <section className="pt-24 pb-12 px-6 text-center border-b border-[#deded8]">
         <div className="max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-5">
-            <span className="text-xs uppercase tracking-widest text-[#27b56e] font-medium font-sans">
+            <span className="text-xs uppercase tracking-widest text-[#1e7a4c] font-medium font-sans">
               {post.tag}
             </span>
             <span className="text-[#deded8]">·</span>
@@ -131,7 +131,7 @@ export default function BlogPost() {
             By{" "}
             <Link
               href="/#about"
-              className="underline underline-offset-2 hover:text-[#27b56e] transition-colors"
+              className="underline underline-offset-2 hover:text-[#1e7a4c] transition-colors"
             >
               Paul Lazarus
             </Link>{" "}
@@ -196,7 +196,7 @@ export default function BlogPost() {
             <li>
               <a
                 href="/blog/astral-travelling-technique"
-                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+                className="text-[#1e7a4c] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
               >
                 Start Astral Travelling for Better Musical Perception
               </a>
@@ -204,7 +204,7 @@ export default function BlogPost() {
             <li>
               <a
                 href="/blog/why-don't-I-sound-like-the-pros"
-                className="text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
+                className="text-[#1e7a4c] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
               >
                 Why Don&apos;t You Sound Like A Pro Yet?
               </a>
@@ -216,7 +216,7 @@ export default function BlogPost() {
       <section className="py-12 px-6 border-t border-[#deded8] text-center">
         <a
           href="/blog"
-          className="text-sm text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans block mb-10"
+          className="text-sm text-[#1e7a4c] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans block mb-10"
         >
           ← Back to all articles
         </a>
@@ -225,7 +225,7 @@ export default function BlogPost() {
         </p>
         <a
           href="https://wa.me/919962448276"
-          className="bg-[#27b56e] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#22a062] transition-colors"
+          className="bg-[#1e7a4c] text-white px-8 py-3 rounded-lg text-base font-sans font-medium hover:bg-[#185c3a] transition-colors"
         >
           Book a Free Trial Lesson
         </a>
