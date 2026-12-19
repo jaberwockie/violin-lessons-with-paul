@@ -43,6 +43,10 @@ function formatDate(dateStr) {
 export default function BlogPost() {
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <section className="pt-24 pb-12 px-6 text-center border-b border-[#deded8]">
         <div className="max-w-2xl mx-auto">
