@@ -103,7 +103,7 @@ export default function Home() {
       />
       {/* Hero Section */}
       <section className="min-h-screen flex flex-col justify-center items-center text-center px-6">
-        <p className="text-xs uppercase tracking-widest text-[#28a066] mb-4 font-sans">{home.eyebrow}</p>
+        <p className="text-xs uppercase tracking-widest text-[#1e7a4c] mb-4 font-sans">{home.eyebrow}</p>
         <h1 className="text-5xl md:text-6xl font-serif mb-6 tracking-tight leading-tight">{home.headline.split("\n").map((line, index) => <span key={index}>{index > 0 && <br />}{line}</span>)}</h1>
         <p className="text-lg md:text-xl max-w-xl mb-10 text-[#5a5a56] font-sans leading-relaxed">{home.intro}</p>
         <a
@@ -218,7 +218,7 @@ export default function Home() {
             <div className="text-lg leading-relaxed space-y-6 text-gray-700">
               <ReactMarkdown components={{
                 p: ({ node, children }) => <p className={node.position?.start.line === 1 ? "text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto" : undefined}>{children}</p>,
-                a: (props) => <a href={props.href} target="_blank" rel="noopener noreferrer" className="text-[#c6a75e] underline hover:opacity-80">{props.children}</a>,
+                a: (props) => <a href={props.href} target="_blank" rel="noopener noreferrer" className="text-[#7d6128] underline hover:opacity-80">{props.children}</a>,
               }}>{home.bio}</ReactMarkdown>
               <ul className="mt-6 space-y-2 text-sm text-[#5a5a56] font-sans">
                 <li>MA in Psychology; years in mental health before going full-time</li>
