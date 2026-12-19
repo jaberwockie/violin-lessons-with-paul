@@ -60,6 +60,7 @@ When done right, it feels like you have temporarily transformed into a four-dime
 };
 
 const slug = "astral-travelling-technique";
+const cover = post.cover || "/astral.jpg";
 
 export const metadata = {
   title: post.title,
@@ -70,7 +71,7 @@ export const metadata = {
     title: post.title,
     description: post.excerpt,
     url: "/blog/" + slug,
-    images: [{ url: "/astral.jpg", alt: "Astral Practice Illustration" }],
+    images: [{ url: cover, alt: post.coverAlt || "Astral Practice Illustration" }],
   },
 };
 
@@ -83,7 +84,7 @@ const jsonLd = {
   dateModified: post.date,
   author: { "@type": "Person", name: "Paul Lazarus", url: "https://paullazarusviolin.com" },
   mainEntityOfPage: "https://paullazarusviolin.com/blog/" + slug,
-  image: "https://paullazarusviolin.com/astral.jpg",
+  image: "https://paullazarusviolin.com" + cover,
 };
 
 function formatDate(dateStr) {
