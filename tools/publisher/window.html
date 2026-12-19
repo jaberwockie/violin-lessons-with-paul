@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Publisher · Violin Lessons With Paul</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #202a24; background: #f7f7f1 }
+  body { max-width: 760px; margin: 3rem auto; padding: 0 1rem }
+  h1 { font: 2.65rem Georgia, serif; margin: 0 0 .35rem }
+  h2 { font: 1.6rem Georgia, serif; margin: 0 0 1rem }
+  header p, .hint { color: #4c5b51; margin: 0 0 1rem }
+  section { background: #fff; border: 1px solid #d8ded4; border-radius: 12px; padding: 1.4rem; margin: 1.2rem 0 }
+  button, .button { border: 1px solid #245a41; background: #fff; color: #174831; border-radius: 7px; padding: .55rem .85rem; font: inherit; text-decoration: none; cursor: pointer }
+  .primary, button[aria-pressed="true"] { color: #fff; background: #245a41 }
+  button:disabled { opacity: .55; cursor: wait }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #497e66; outline-offset: 3px }
+  label { display: block; margin: .65rem 0; font-weight: 600 }
+  input, textarea, select { display: block; width: 100%; margin-top: .25rem; box-sizing: border-box; padding: .45rem; font: inherit; border: 1px solid #8c9d91; border-radius: 5px }
+  textarea { resize: vertical }
+  .row { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center }
+  .settings { margin: 1rem 0 }
+  #message { white-space: pre-wrap; overflow-wrap: anywhere }
+  #message[data-error="true"] { color: #9b2c23 }
+  a { color: #20543a }
+  .link-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 .9rem }
+  .link-tools .hint { margin: 0; font-size: .85rem; font-weight: 400 }
+  dialog { width: min(92vw, 30rem); box-sizing: border-box; border: 1px solid #8c9d91; border-radius: 12px; padding: 1.25rem; color: #202a24; background: white }
+  dialog::backdrop { background: #202a2470 }
+  .preview-mode { max-width: none; margin: 0; padding: 0; background: white }
+  .preview-mode #preview-view { display: flex; flex-direction: column; height: 100dvh; margin: 0; padding: 0; border: 0; border-radius: 0 }
+  .preview-toolbar { flex: 0 0 auto; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; padding: .65rem 1rem; background: #f7f7f1; border-bottom: 1px solid #d8ded4 }
+  .preview-toolbar strong { margin-right: auto }
+  #preview-frame { flex: 1; min-height: 0; width: 100%; border: 0 }
+  [hidden] { display: none !important }
+</style>
+<header>
+  <h1>Website Publisher</h1>
+  <p>Violin Lessons With Paul</p>
+</header>
+<nav class="row" aria-label="Website content">
+  <button id="show-post" aria-pressed="true">Blog post</button>
+  <button id="show-published" aria-pressed="false">Published posts</button>
+  <button id="show-home" aria-pressed="false">Homepage</button>
+  <button id="cancel-edit" hidden>Return to saved preview</button>
+  <button id="close">Close publisher</button>
+</nav>
+<p id="message" role="status" aria-live="polite">Connecting to the local publisher…</p>
+<section id="edit">
+  <form id="post">
+    <h2 id="post-heading">Import an Obsidian note</h2>
+    <label id="note-picker">Markdown note <input id="note" type="file" accept=".md,.markdown"></label>
+    <div id="live-picker" hidden>
+      <label>Post <select id="live-post"></select></label>
+      <button type="button" id="load-post">Open post for editing</button>
+    </div>
+    <div id="post-fields" hidden>
+      <label>Title <input name="title" required></label>
+      <label>URL name <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Tag <input name="tag" required></label>
+      <label>Short description <textarea name="excerpt" rows="2" required></textarea></label>
+      <label>Blog listing description (optional) <textarea name="listingExcerpt" rows="2"></textarea></label>
+      <label>Article text (Markdown) <textarea name="content" rows="14" required></textarea></label>
+      <div id="article-link-tools"></div>
+      <label>Choose or replace cover image <input id="cover-file" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.avif"></label>
+      <label>Select article images <input id="images" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.avif" multiple></label>
+      <p class="hint">Use “Insert in article” to place an image in the text. A single unplaced image becomes the cover unless you explicitly choose one. When you choose a cover, only images placed in the text appear in the article.</p>
+      <div id="image-actions"></div>
+      <label>Cover image filename or URL <input name="cover"></label>
+      <label>Cover image description <input name="coverAlt"></label>
+      <button class="primary" type="submit">Prepare post preview</button>
+    </div>
+    <p id="template-link"><a href="#" id="template" download="Obsidian blog post template.md">Download an Obsidian post template</a></p>
+  </form>
+  <form id="home" hidden>
+    <h2>Edit homepage</h2>
+    <div id="home-fields"></div>
+    <button class="primary" type="submit">Prepare homepage preview</button>
+  </form>
+</section>
+<section id="review" hidden>
+  <h2>Review your change</h2>
+  <p id="summary"></p>
+  <div class="row">
+    <button type="button" id="preview" class="primary">Open preview</button>
+    <button type="button" id="edit-preview" hidden>Back to editor</button>
+    <button type="button" id="discard">Discard preview</button>
+  </div>
+  <form id="publish">
+    <details class="settings">
+      <summary>GitHub commit author</summary>
+      <label>Name <input name="name" required></label>
+      <label>Email associated with your GitHub account <input name="email" type="email" required></label>
+    </details>
+    <button type="submit" class="primary">Publish to live site</button>
+  </form>
+</section>
+<section id="preview-view" hidden aria-label="Website preview">
+  <div class="preview-toolbar">
+    <strong>Website preview</strong>
+    <button type="button" id="preview-edit" class="primary">Back to editor</button>
+    <button type="button" id="preview-review">Review &amp; publish</button>
+  </div>
+  <iframe id="preview-frame" title="Website preview"></iframe>
+</section>
+<dialog id="link-dialog">
+  <form id="link-form">
+    <h2>Insert link</h2>
+    <label>Text to display <input name="label" required></label>
+    <label>Link URL <input name="url" type="text" placeholder="https://example.com" required></label>
+    <p class="hint">Paste a website URL, an email link, or a link to another page on your site.</p>
+    <p id="link-error" role="alert" hidden></p>
+    <div class="row">
+      <button type="submit" class="primary">Insert link</button>
+      <button type="button" id="cancel-link">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<section id="published" hidden>
+  <h2>Deployment</h2>
+  <p id="deployment" role="status"></p>
+  <div class="row">
+    <a id="live" target="_blank" rel="noopener noreferrer">Open live page</a>
+    <a id="commit" target="_blank" rel="noopener noreferrer">View GitHub commit</a>
+  </div>
+</section>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const session = new URL(location.href).searchParams.get('session');
+  const postForm = byId('post');
+  const homeForm = byId('home');
+  const publishForm = byId('publish');
+  const origin = 'https://paullazarusviolin.com';
+  let mode = 'post';
+  let hasDraft = false;
+  let working = false;
+  let lastState;
+  let homeRevision;
+  let postRevision;
+  let editSlug;
+  let recovered = [];
+  let editingPreview = false;
+  let coverSelected = false;
+  let linkTarget;
+
+  const linkDialog = byId('link-dialog');
+  const linkForm = byId('link-form');
+
+  function openLinkEditor(field) {
+    linkTarget = { field, start: field.selectionStart, end: field.selectionEnd };
+    linkForm.elements.label.value = field.value.slice(linkTarget.start, linkTarget.end).replace(/\r?\n/g, ' ');
+    linkForm.elements.url.value = '';
+    byId('link-error').hidden = true;
+    linkDialog.showModal();
+    (linkForm.elements.label.value ? linkForm.elements.url : linkForm.elements.label).focus();
+  }
+
+  function addLinkTools(field, container) {
+    const tools = document.createElement('div');
+    tools.className = 'link-tools';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Insert link';
+    button.onclick = () => openLinkEditor(field);
+    const hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = 'Select text first, then click Insert link or press Ctrl+K.';
+    tools.append(button, hint);
+    container.append(tools);
+    field.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openLinkEditor(field);
+      }
+    });
+  }
+
+  linkForm.onsubmit = (event) => {
+    event.preventDefault();
+    const label = linkForm.elements.label.value.trim();
+    let url = linkForm.elements.url.value.trim();
+    try {
+      if (!label) throw new Error('Enter the text to display.');
+      if (/^(https?:\/\/|mailto:)/i.test(url)) {
+        url = new URL(url).href;
+      } else if (/^(\/(?!\/)|#)/.test(url)) {
+        url = url.replace(/[\s<>]/g, (character) => encodeURIComponent(character));
+      } else {
+        throw new Error('Enter a URL beginning with https://, http://, mailto:, / or #.');
+      }
+      url = url.replace(/[<>]/g, (character) => encodeURIComponent(character));
+      const markdown = '[' + label.replace(/[\\\[\]]/g, '\\$&') + '](<' + url + '>)';
+      const { field, start, end } = linkTarget;
+      field.setRangeText(markdown, start, end, 'end');
+      linkDialog.close();
+      field.focus();
+    } catch (error) {
+      byId('link-error').textContent = error.message;
+      byId('link-error').hidden = false;
+    }
+  };
+  byId('cancel-link').onclick = () => linkDialog.close();
+  linkDialog.addEventListener('close', () => linkTarget?.field.focus());
+  addLinkTools(postForm.elements.content, byId('article-link-tools'));
+
+  async function api(name, values = {}) {
+    const response = await fetch('/' + name, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-Publisher-Session': session},
+      body: JSON.stringify(values),
+    });
+    const value = await response.json();
+    if (!response.ok) {
+      if (value.draft && !editingPreview) display({ ...lastState, draft: value.draft, preview: lastState?.preview });
+      throw new Error(value.error);
+    }
+    return value;
+  }
+
+  function notice(text, error = false) {
+    byId('message').textContent = text;
+    byId('message').dataset.error = error;
+  }
+
+  async function action(message, callback) {
+    if (working) return;
+    working = true;
+    for (const control of document.querySelectorAll('input, textarea, button, select')) control.disabled = true;
+    notice(message);
+    try { await callback(); }
+    catch (error) { notice(error.message, true); }
+    finally {
+      working = false;
+      for (const control of document.querySelectorAll('input, textarea, button, select')) control.disabled = false;
+    }
+  }
+
+  function display(state) {
+    lastState = state;
+    hasDraft = Boolean(state.draft);
+    byId('edit').hidden = hasDraft;
+    byId('review').hidden = !hasDraft;
+    byId('show-post').hidden = hasDraft;
+    byId('show-published').hidden = hasDraft;
+    byId('show-home').hidden = hasDraft;
+    if (hasDraft) {
+      byId('summary').textContent = state.draft.message;
+      byId('preview').hidden = !state.preview;
+      byId('edit-preview').hidden = !state.draft.ready;
+      publishForm.hidden = !state.draft.ready;
+      if (state.author && !publishForm.elements.name.value) {
+        [publishForm.elements.name.value, publishForm.elements.email.value] = state.author;
+      }
+    }
+  }
+
+  function openPreview() {
+    if (!lastState?.preview) return;
+    document.body.classList.add('preview-mode');
+    document.querySelector('header').hidden = true;
+    document.querySelector('nav').hidden = true;
+    byId('message').hidden = true;
+    byId('review').hidden = true;
+    byId('published').hidden = true;
+    byId('preview-view').hidden = false;
+    byId('preview-frame').src = lastState.preview;
+  }
+
+  function closePreview() {
+    document.body.classList.remove('preview-mode');
+    document.querySelector('header').hidden = false;
+    document.querySelector('nav').hidden = false;
+    byId('message').hidden = false;
+    byId('preview-view').hidden = true;
+    byId('preview-frame').removeAttribute('src');
+    byId('review').hidden = !hasDraft;
+  }
+
+  function show(next) {
+    mode = next;
+    postForm.hidden = next === 'home';
+    homeForm.hidden = next !== 'home';
+    byId('show-post').setAttribute('aria-pressed', String(next === 'post'));
+    byId('show-published').setAttribute('aria-pressed', String(next === 'published'));
+    byId('show-home').setAttribute('aria-pressed', String(next === 'home'));
+    if (next === 'home') return;
+    byId('note-picker').hidden = next !== 'post';
+    byId('template-link').hidden = next !== 'post';
+    byId('live-picker').hidden = next !== 'published';
+    byId('post-heading').textContent = next === 'post' ? 'Import an Obsidian note' : 'Edit a published post';
+  }
+
+  async function showPublished() {
+    const posts = await api('posts');
+    byId('live-post').replaceChildren(...posts.map(({ title, slug }) => new Option(title, slug)));
+    byId('post-fields').hidden = true;
+    show('published');
+  }
+
+  function loadEditor(post, { revision, existing, uploads = [] } = {}) {
+    editSlug = existing;
+    postRevision = revision;
+    recovered = uploads;
+    coverSelected = false;
+    byId('images').value = '';
+    byId('cover-file').value = '';
+    for (const field of postForm.elements) {
+      if (field.name) field.value = post[field.name] || '';
+    }
+    postForm.elements.slug.readOnly = Boolean(existing);
+    postForm.elements.slug.pattern = existing ? '.*' : '[a-z0-9]+(-[a-z0-9]+)*';
+    byId('post-fields').hidden = false;
+    imageActions();
+  }
+
+  function imageActions() {
+    const names = [...new Set([...recovered, ...byId('images').files].map((file) => file.name))];
+    byId('image-actions').replaceChildren(...names.map((name) => {
+      const row = document.createElement('p');
+      row.className = 'row';
+      const file = document.createElement('span');
+      file.textContent = name;
+      const cover = document.createElement('button');
+      cover.type = 'button';
+      cover.textContent = 'Use as cover';
+      cover.onclick = () => setCover(name);
+      const insert = document.createElement('button');
+      insert.type = 'button';
+      insert.textContent = 'Insert in article';
+      insert.onclick = () => {
+        const body = postForm.elements.content;
+        body.setRangeText('\n\n![](' + encodeURIComponent(name).replace(/[()]/g,
+          (character) => character === '(' ? '%28' : '%29') + ')\n\n', body.selectionStart, body.selectionEnd, 'end');
+        body.focus();
+      };
+      row.append(file, cover, insert);
+      return row;
+    }));
+  }
+
+  function setCover(name) {
+    coverSelected = true;
+    postForm.elements.cover.value = name;
+    postForm.elements.coverAlt.value = '';
+  }
+
+  function loadHomeEditor({ values, revision }) {
+    homeRevision = revision;
+    const fields = lastState.homeFields.map(([name, label]) => {
+      const wrapper = document.createElement('div');
+      const fieldLabel = document.createElement('label');
+      fieldLabel.textContent = label;
+      const input = document.createElement('textarea');
+      input.required = true;
+      input.name = name;
+      input.rows = name === 'bio' ? 9 : 2;
+      input.value = values[name];
+      fieldLabel.append(input);
+      wrapper.append(fieldLabel);
+      if (name === 'bio') addLinkTools(input, wrapper);
+      return wrapper;
+    });
+    byId('home-fields').replaceChildren(...fields);
+    show('home');
+  }
+
+  async function showHome() {
+    loadHomeEditor(await api('home'));
+  }
+
+  byId('show-post').onclick = () => {
+    if (mode !== 'post') {
+      byId('post-fields').hidden = true;
+      byId('note').value = '';
+    }
+    show('post');
+    notice('');
+  };
+  byId('show-published').onclick = () => action('Loading published posts…', async () => {
+    await showPublished();
+    notice('');
+  });
+  byId('load-post').onclick = () => action('Opening the post…', async () => {
+    const slug = byId('live-post').value;
+    const { post, revision } = await api('post', { slug });
+    loadEditor(post, { revision, existing: slug });
+    notice('Edit the article, then prepare a preview.');
+  });
+  byId('images').onchange = imageActions;
+  byId('cover-file').onchange = () => {
+    const file = byId('cover-file').files[0];
+    if (file) setCover(file.name);
+  };
+  postForm.elements.cover.oninput = () => { coverSelected = true; };
+  byId('show-home').onclick = () => action('Loading current homepage…', async () => {
+    await showHome();
+    notice('');
+  });
+  byId('note').onchange = () => {
+    byId('post-fields').hidden = true;
+    const file = byId('note').files[0];
+    if (!file) return;
+    action('Reading your note…', async () => {
+      const note = await api('note', { name: file.name, text: await file.text() });
+      loadEditor(note);
+      notice('Check the post details before preparing a preview.');
+    });
+  };
+
+  byId('template').onclick = (event) => {
+    const template = '---\ntitle: My new article\nslug: my-new-article\ntag: Technique\nexcerpt: A short description for the blog list.\n---\n\nWrite your article here.\n';
+    const file = new Blob([template], { type: 'text/markdown' });
+    const url = URL.createObjectURL(file);
+    event.currentTarget.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  postForm.onsubmit = (event) => {
+    event.preventDefault();
+    const post = Object.fromEntries(new FormData(postForm));
+    post.coverSelected = coverSelected;
+    const selected = [...new Map([...byId('images').files, ...byId('cover-file').files]
+      .map((file) => [file.name, file])).values()];
+    action('Preparing the post preview. The first preview can take a minute…', async () => {
+      if (selected.some((file) => file.size > 10 * 1024 * 1024) ||
+          selected.reduce((bytes, file) => bytes + file.size, 0) > 30 * 1024 * 1024) {
+        throw new Error('Use images under 10 MB each and 30 MB in total.');
+      }
+      const uploads = await Promise.all(selected.map((file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, data: reader.result.split(',')[1] });
+        reader.onerror = () => reject(new Error('Could not read ' + file.name));
+        reader.readAsDataURL(file);
+      })));
+      const combined = new Map([...recovered.map((upload) => ({ ...upload, recovered: true })), ...uploads]
+        .map((upload) => [upload.name, upload]));
+      const state = await api('preview-post', { post, uploads: [...combined.values()], editSlug,
+        revision: postRevision, fromPreview: editingPreview });
+      editingPreview = false;
+      byId('cancel-edit').hidden = true;
+      display(state);
+      notice('Preview ready. Open it to review the post, or go back to the editor.');
+    });
+  };
+
+  function editPreview() {
+    closePreview();
+    return action('Opening the preview for editing…', async () => {
+      if (lastState.draft.pathName === '/') {
+        loadHomeEditor(await api('resume-home'));
+      } else {
+        const { post, uploads, revision, editSlug: existing } = await api('resume-post');
+        show(existing ? 'published' : 'post');
+        byId('note-picker').hidden = true;
+        byId('live-picker').hidden = true;
+        byId('template-link').hidden = true;
+        byId('post-heading').textContent = 'Edit your article preview';
+        post.slug = lastState.draft.pathName.slice('/blog/'.length);
+        loadEditor(post, { revision, existing, uploads });
+        postForm.elements.slug.readOnly = true;
+      }
+      editingPreview = true;
+      byId('edit').hidden = false;
+      byId('review').hidden = true;
+      byId('cancel-edit').hidden = false;
+      notice('Make your changes, then prepare a new preview.');
+    });
+  }
+  byId('edit-preview').onclick = editPreview;
+  byId('preview').onclick = openPreview;
+  byId('preview-edit').onclick = editPreview;
+  byId('preview-review').onclick = closePreview;
+
+  byId('cancel-edit').onclick = () => action('Reopening the saved preview…', async () => {
+    const state = await api('state');
+    editingPreview = false;
+    byId('cancel-edit').hidden = true;
+    display(state);
+    notice('Saved preview ready.');
+  });
+
+  homeForm.onsubmit = (event) => {
+    event.preventDefault();
+    const fields = Object.fromEntries(new FormData(homeForm));
+    action('Preparing the homepage preview…', async () => {
+      const state = await api('preview-home', { values: fields, revision: homeRevision, fromPreview: editingPreview });
+      editingPreview = false;
+      byId('cancel-edit').hidden = true;
+      display(state);
+      notice('Preview ready. Open it to review the homepage, or go back to the editor.');
+    });
+  };
+
+  byId('discard').onclick = () => action('Discarding the preview…', async () => {
+    display(await api('discard'));
+    notice('Preview discarded. Your original note and homepage form are still available.');
+  });
+
+  publishForm.onsubmit = (event) => {
+    event.preventDefault();
+    if (!window.confirm('Send this change to the live site?')) return;
+    const author = Object.fromEntries(new FormData(publishForm));
+    action('Checking the production build and sending it to GitHub. Complete any GitHub sign-in window that opens…', async () => {
+      const result = await api('publish', author);
+      display({ ...lastState, draft: null });
+      byId('published').hidden = false;
+      byId('live').href = origin + result.pathName;
+      byId('commit').href = 'https://github.com/jaberwockie/violin-lessons-with-paul/commit/' + result.commit;
+      byId('deployment').textContent = 'GitHub received the change. Open the commit to see the Vercel deployment check. The live page updates after Vercel reports success.';
+      if (mode === 'home') await showHome();
+      if (mode === 'published') await showPublished();
+      notice('Change sent to GitHub.');
+    });
+  };
+
+  byId('close').onclick = () => action('Closing the publisher…', async () => {
+    await api('close');
+    notice('Publisher closed. You can close this tab.');
+    byId('edit').hidden = true;
+    byId('review').hidden = true;
+    document.querySelector('nav').hidden = true;
+  });
+
+  action('Connecting to the local publisher…', async () => {
+    display(await api('state'));
+    notice(hasDraft ? 'Your saved preview is ready. Open it, go back to the editor, or discard it.' : '');
+  });
+</script>
+</html>
