@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import Image from "next/image";
 
 const post = {
   title: "Listen To Great Violinists and Progress Faster",
@@ -139,7 +140,15 @@ export default function BlogPost() {
           <ReactMarkdown
             components={{
               img: ({node, ...props}) => (
-                <img style={{width: "100%", borderRadius: "0.75rem", marginTop: "1.5rem", marginBottom: "1.5rem"}} {...props} />
+                <span style={{display: "block", position: "relative", width: "100%", marginTop: "1.5rem", marginBottom: "1.5rem"}}>
+                  <Image
+                    src={props.src}
+                    alt={props.alt || ""}
+                    fill
+                    sizes="(max-width: 672px) 100vw, 672px"
+                    style={{position: "relative", borderRadius: "0.75rem", objectFit: "cover"}}
+                  />
+                </span>
               ),
               h2: ({node, ...props}) => (
                 <h2 style={{fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: "600", color: "#1a1a18", marginTop: "2rem", marginBottom: "0.75rem"}} {...props} />

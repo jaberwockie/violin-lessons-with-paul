@@ -1,21 +1,13 @@
-"use client";
+import Image from "next/image";
+import Testimonials from "./components/Testimonials";
 
-import { useState } from "react";
+export const metadata = {
+  description:
+    "Online violin lessons for students 13 and above. Classical foundations, contemporary music, and a free first lesson to get you started.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
-  const [lightbox, setLightbox] = useState(null);
-
-  const testimonials = [
-    { src: "/review9.jpg", label: "Violin Student" },
-    { src: "/review1.jpg", label: "Violin Student" },
-    { src: "/review7.jpg", label: "Violin Student" },
-    { src: "/review8.jpg", label: "Violin Student" },
-    { src: "/review2.jpg", label: "Composition Client" },
-    { src: "/review3.jpg", label: "Composition Client" },
-    { src: "/review4.jpg", label: "Composition Client" },
-    { src: "/review5.jpg", label: "Composition Client" },
-    { src: "/review6.jpg", label: "Composition Client" },
-  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -63,31 +55,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* Lightbox Modal */}
-{lightbox && (
-  <div
-    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-    onClick={() => setLightbox(null)}
-  >
-    <div
-      className="relative max-w-2xl w-full"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <button
-        onClick={() => setLightbox(null)}
-        className="absolute -top-10 right-0 text-white text-sm font-sans hover:text-gray-300 transition-colors"
-      >
-        ✕ Close
-      </button>
-      <img
-        src={lightbox.src}
-        alt={`Review from ${lightbox.label}`}
-        className="rounded-xl w-full object-contain max-h-[85vh]"
-      />
-      <p className="mt-3 text-sm text-white/60 font-sans text-center">— {lightbox.label}</p>
-    </div>
-  </div>
-)}
       {/* Hero Section */}
       <section className="min-h-screen flex flex-col justify-center items-center text-center px-6">
         <p className="text-xs uppercase tracking-widest text-[#28a066] mb-4 font-sans">
@@ -199,11 +166,15 @@ export default function Home() {
       <section className="py-24 px-6 bg-[#f8f7f4]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div className="flex justify-center">
-            <img
-              src="/paul.jpg"
-              alt="Paul with violin"
-              className="rounded-2xl w-full max-w-md object-cover"
-            />
+            <div className="relative w-full max-w-md aspect-[2/3]">
+              <Image
+                src="/paul.jpg"
+                alt="Paul with violin"
+                fill
+                sizes="(max-width: 768px) 100vw, 448px"
+                className="rounded-2xl object-cover"
+              />
+            </div>
           </div>
 
           <div>
@@ -244,38 +215,7 @@ export default function Home() {
         </div>
       </section>
 
-         {/* Testimonials */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl font-serif mb-12">
-            What Students and Clients Say
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map(({ src, label }) => (
-              <div
-                key={src}
-                className="cursor-pointer group"
-                onClick={() => setLightbox({ src, label })}
-              >
-                <div className="relative overflow-hidden rounded-xl">
-                  <img
-                    src={src}
-                    alt={`Review from ${label}`}
-                    className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 text-[#1a1a18] text-xs font-sans font-medium px-3 py-1.5 rounded-full">
-                      Click to enlarge
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-[#888884] font-sans">— {label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Testimonials />
 
       {/* CTA Banner */}
       <section className="py-20 px-6 bg-[#27b56e]">

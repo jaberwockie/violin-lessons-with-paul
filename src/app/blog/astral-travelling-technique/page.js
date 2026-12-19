@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import Image from "next/image";
 
 const post = {
   title: "Start Astral Travelling for Better Musical Perception",
@@ -69,7 +70,7 @@ export const metadata = {
     title: post.title,
     description: post.excerpt,
     url: "/blog/" + slug,
-    images: [{ url: "/astral.png", alt: "Astral Practice Illustration" }],
+    images: [{ url: "/astral.jpg", alt: "Astral Practice Illustration" }],
   },
 };
 
@@ -82,7 +83,7 @@ const jsonLd = {
   dateModified: post.date,
   author: { "@type": "Person", name: "Paul Lazarus", url: "https://paullazarusviolin.com" },
   mainEntityOfPage: "https://paullazarusviolin.com/blog/" + slug,
-  image: "https://paullazarusviolin.com/astral.png",
+  image: "https://paullazarusviolin.com/astral.jpg",
 };
 
 function formatDate(dateStr) {
@@ -118,7 +119,7 @@ export default function BlogPost() {
       </section>
 
       <img
-        src="/astral.png"
+        src="/astral.jpg"
         alt="Astral Practice Illustration"
         className="w-full object-cover"
       />
@@ -128,7 +129,15 @@ export default function BlogPost() {
           <ReactMarkdown
             components={{
               img: ({node, ...props}) => (
-                <img style={{width: "100%", borderRadius: "0.75rem", marginTop: "1.5rem", marginBottom: "1.5rem"}} {...props} />
+                <span style={{display: "block", position: "relative", width: "100%", marginTop: "1.5rem", marginBottom: "1.5rem"}}>
+                  <Image
+                    src={props.src}
+                    alt={props.alt || ""}
+                    fill
+                    sizes="(max-width: 672px) 100vw, 672px"
+                    style={{position: "relative", borderRadius: "0.75rem", objectFit: "cover"}}
+                  />
+                </span>
               ),
               h2: ({node, ...props}) => (
                 <h2 style={{fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: "600", color: "#1a1a18", marginTop: "2rem", marginBottom: "0.75rem"}} {...props} />
