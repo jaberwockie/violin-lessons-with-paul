@@ -2,6 +2,7 @@ import "./globals.css";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
+import BlogComments from "./components/BlogComments";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <div className="pt-16">
           {children}
+          <BlogComments />
         </div>
         <Analytics />
       </body>
