@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "comments-database-health": {
+      "schedule": "0 */8 * * *",
+      "path": "/api/comments?slug=astral-travelling-technique",
+      "requestMethod": "GET"
+    }
+  }
+}
