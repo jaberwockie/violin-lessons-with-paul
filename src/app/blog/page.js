@@ -8,7 +8,7 @@ import Link from "next/link";
 import publisherPosts from "./publisher-posts.json";
 // Posts added with Website Publisher
 
-const POSTS = [
+export const POSTS = [
   ...publisherPosts,
 
   {
