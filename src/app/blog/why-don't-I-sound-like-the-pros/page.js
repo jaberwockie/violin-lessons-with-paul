@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import Image from "next/image";
+import Link from "next/link";
 
 const post = {
   title: "Why Don't You Sound Like A Pro Yet?",
@@ -129,12 +130,12 @@ export default function BlogPost() {
           <p className="text-lg text-[#5a5a56] font-sans">{post.excerpt}</p>
           <p className="mt-4 text-sm text-[#5a5a56] font-sans">
             By{" "}
-            <a
+            <Link
               href="/#about"
               className="underline underline-offset-2 hover:text-[#27b56e] transition-colors"
             >
               Paul Lazarus
-            </a>{" "}
+            </Link>{" "}
             · violin teacher and composer
           </p>
         </div>
