@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const testimonials = [
@@ -17,6 +17,23 @@ const testimonials = [
 
 export default function Testimonials() {
   const [lightbox, setLightbox] = useState(null);
+  const closeRef = useRef(null);
+  const returnRef = useRef(null);
+
+  const close = () => {
+    setLightbox(null);
+    returnRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!lightbox) return;
+    closeRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
 
   return (
     <section className="py-20 px-6 bg-white">
@@ -28,7 +45,7 @@ export default function Testimonials() {
         {lightbox && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-            onClick={() => setLightbox(null)}
+            onClick={close}
             role="dialog"
             aria-modal="true"
             aria-label={`Review from ${lightbox.label}`}
@@ -38,7 +55,8 @@ export default function Testimonials() {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setLightbox(null)}
+                ref={closeRef}
+                onClick={close}
                 className="absolute -top-10 right-0 text-white text-sm font-sans hover:text-gray-300 transition-colors"
               >
                 ✕ Close
@@ -58,7 +76,10 @@ export default function Testimonials() {
             <button
               key={src}
               type="button"
-              onClick={() => setLightbox({ src, label })}
+              onClick={() => {
+                returnRef.current = document.activeElement;
+                setLightbox({ src, label });
+              }}
               className="cursor-pointer group text-left"
             >
               <div className="relative overflow-hidden rounded-xl">

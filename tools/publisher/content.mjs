@@ -172,7 +172,7 @@ export async function preparePost(repo, post, uploads, editSlug) {
           throw new Error('Select a PNG, JPEG, WebP, GIF or AVIF image.');
         }
         const bytes = Buffer.from(file.data, 'base64');
-        if (!bytes.length || bytes.length > 10 * 1024 * 1024) throw new Error('Each image must be under 10 MB.');
+        if (!bytes.length || bytes.length > 2 * 1024 * 1024) throw new Error('Each image must be under 2 MB. Resize or compress it first.');
         const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
         const url = '/posts/' + slug + '/' + hash + extension;
         images.set(name, url);
