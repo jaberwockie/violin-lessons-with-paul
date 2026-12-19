@@ -13,9 +13,39 @@ const dmSans = DM_Sans({
   variable: "--font-sans",
 });
 
+const siteUrl = "https://paullazarusviolin.com";
+
 export const metadata = {
-  title: "Violin Lessons With Paul",
-  description: "Online violin lessons for students 13 and above.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Violin Lessons With Paul",
+    template: "%s · Violin Lessons With Paul",
+  },
+  description:
+    "Online violin lessons for students 13 and above. Classical foundations, contemporary music, and a free first lesson to get you started.",
+  openGraph: {
+    type: "website",
+    siteName: "Violin Lessons With Paul",
+    title: "Violin Lessons With Paul",
+    description:
+      "Online violin lessons for students 13 and above. Classical foundations, contemporary music, and a free first lesson.",
+    url: siteUrl,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Paul Lazarus holding his violin",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Violin Lessons With Paul",
+    description:
+      "Online violin lessons for students 13 and above. Free first lesson.",
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({ children }) {

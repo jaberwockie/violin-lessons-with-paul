@@ -1,5 +1,3 @@
-"use client";
-
 import ReactMarkdown from "react-markdown";
 
 const post = {
@@ -71,6 +69,33 @@ Above all, there can never be any fear between you and your instrument for this 
   `,
 };
 
+const slug = "start-practicing-the-violin-with-your-ears";
+
+export const metadata = {
+  title: post.title,
+  description: post.excerpt,
+  alternates: { canonical: "/blog/" + slug },
+  openGraph: {
+    type: "article",
+    title: post.title,
+    description: post.excerpt,
+    url: "/blog/" + slug,
+    images: [{ url: "/blog2headerimg.jpg", alt: "Violin practice" }],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.date,
+  dateModified: post.date,
+  author: { "@type": "Person", name: "Paul Lazarus", url: "https://paullazarusviolin.com" },
+  mainEntityOfPage: "https://paullazarusviolin.com/blog/" + slug,
+  image: "https://paullazarusviolin.com/blog2headerimg.jpg",
+};
+
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-US", {
     year: "numeric",
@@ -82,6 +107,10 @@ function formatDate(dateStr) {
 export default function BlogPost() {
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <section className="pt-24 pb-12 px-6 text-center border-b border-[#deded8]">
         <div className="max-w-2xl mx-auto">

@@ -1,6 +1,7 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Violin Lessons With Paul",
+  "short_name": "Paul Violin",
+  "description": "Online violin lessons for students 13 and above.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +16,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#f8f7f4",
+  "background_color": "#f8f7f4",
   "display": "standalone"
 }

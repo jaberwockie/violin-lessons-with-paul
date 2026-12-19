@@ -16,8 +16,53 @@ export default function Home() {
     { src: "/review5.jpg", label: "Composition Client" },
     { src: "/review6.jpg", label: "Composition Client" },
   ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        url: "https://paullazarusviolin.com",
+        name: "Violin Lessons With Paul",
+      },
+      {
+        "@type": "Person",
+        name: "Paul Lazarus",
+        jobTitle: "Violin Teacher",
+        email: "mailto:contact@paullazarusviolin.com",
+        url: "https://paullazarusviolin.com",
+        description:
+          "Full-time violinist, freelance composer and violin teacher, playing for over 14 years.",
+        knowsAbout: [
+          "Violin",
+          "Violin pedagogy",
+          "Bow technique",
+          "Intonation",
+          "Music theory",
+        ],
+      },
+      {
+        "@type": "Service",
+        name: "Online violin lessons",
+        serviceType: "Violin lessons",
+        provider: { "@type": "Person", name: "Paul Lazarus" },
+        areaServed: "Worldwide",
+        offers: {
+          "@type": "Offer",
+          name: "Free first lesson",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    ],
+  };
+
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Lightbox Modal */}
 {lightbox && (
   <div
@@ -95,7 +140,7 @@ export default function Home() {
       <section className="py-20 px-6 bg-[#f8f7f4]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-serif mb-4">
-            What You'll Learn
+            What You&apos;ll Learn
           </h2>
           <p className="text-base text-[#5a5a56] font-sans mb-10 max-w-xl mx-auto leading-relaxed">
             Each student gets a customised progression plan, but here are the universal elements every lesson includes.
@@ -125,7 +170,7 @@ export default function Home() {
             Online Lessons
           </h2>
           <p className="text-base text-[#5a5a56] font-sans text-center mb-10 leading-relaxed">
-            Lessons are 45 minutes long and conducted via Google Meet. Once we agree on a time, I'll share a link you can bookmark for every session. Payments are made in advance, either per session or for a set of four.
+            Lessons are 45 minutes long and conducted via Google Meet. Once we agree on a time, I&apos;ll share a link you can bookmark for every session. Payments are made in advance, either per session or for a set of four.
           </p>
 
           <div className="bg-[#f8f7f4] border border-[#deded8] rounded-2xl p-6 md:p-8">
@@ -172,7 +217,7 @@ export default function Home() {
         </p>
 
         <p>
-          My name is Paul Lazarus, and I've been playing the violin for over 14 years now.
+          My name is Paul Lazarus, and I&apos;ve been playing the violin for over 14 years now.
         </p>
 
         <p>
@@ -188,11 +233,11 @@ export default function Home() {
         </p>
 
         <p>
-          Although I have a master's degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
+          Although I have a master&apos;s degree in psychology and worked in mental health, my love for the violin and music eventually led me to switch careers. Today, I am a full-time violinist, freelance composer, and writer.
         </p>
 
         <p>
-          I’ve performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
+          I&rsquo;ve performed at private events, weddings, and charity concerts, but what motivates me the most is planting new strings. For me, watching students improve and move from one breakthrough to another is incredibly fulfilling.
               </p>
             </div>
           </div>

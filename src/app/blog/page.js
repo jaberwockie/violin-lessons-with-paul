@@ -1,4 +1,4 @@
-"use client";
+import Link from "next/link";
 // ============================================================
 //  BLOG PAGE — Violin Lessons With Paul
 //  To add a new post: add an entry to the POSTS array below,
@@ -33,6 +33,26 @@ const POSTS = [
 
 ];
 
+export const metadata = {
+  title: "Blog",
+  description:
+    "Violin technique, practice habits, music, and the journey of learning an instrument.",
+  alternates: { canonical: "/blog" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Violin Lessons With Paul — Blog",
+  url: "https://paullazarusviolin.com/blog",
+  blogPost: POSTS.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    url: "https://paullazarusviolin.com/blog/" + post.slug,
+    datePublished: post.date,
+  })),
+};
+
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-US", {
     year: "numeric",
@@ -44,6 +64,10 @@ function formatDate(dateStr) {
 export default function Blog() {
   return (
     <main className="bg-[#f8f7f4] text-[#1a1a18] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       {/* Header */}
       <section className="py-24 px-6 text-center border-b border-[#deded8]">
@@ -72,19 +96,19 @@ export default function Blog() {
               </div>
 
               <h2 className="text-2xl md:text-3xl font-serif mb-3 leading-snug group-hover:text-[#27b56e] transition-colors duration-200">
-                <a href={`/blog/${post.slug}`}>{post.title}</a>
+                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
 
               <p className="text-[#5a5a56] text-lg leading-relaxed mb-5 font-sans">
                 {post.excerpt}
               </p>
 
-              <a
+              <Link
                 href={`/blog/${post.slug}`}
                 className="text-sm text-[#27b56e] underline underline-offset-4 hover:text-[#185c3a] transition-colors font-sans"
               >
                 Read article →
-              </a>
+              </Link>
             </article>
           ))}
         </div>
