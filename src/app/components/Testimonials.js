@@ -50,8 +50,9 @@ export default function Testimonials() {
             rel="noopener noreferrer"
             className="text-[#1e7a4c] underline underline-offset-2 hover:text-[#185c3a] transition-colors"
           >
-            my Superprof page
+            my Superprof
           </a>
+          page
         </p>
 
         {lightbox && (
