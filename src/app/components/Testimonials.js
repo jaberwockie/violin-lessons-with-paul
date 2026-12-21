@@ -8,6 +8,7 @@ const testimonials = [
   { src: "/review1.jpg", width: 1507, height: 569, label: "Violin Student" },
   { src: "/review7.jpg", width: 1507, height: 455, label: "Violin Student" },
   { src: "/review8.jpg", width: 1507, height: 455, label: "Violin Student" },
+  { src: "/deep-review.jpg", width: 573, height: 207, label: "Violin Student" },
   { src: "/review2.jpg", width: 983, height: 103, label: "Composition Client" },
   { src: "/review3.jpg", width: 1017, height: 101, label: "Composition Client" },
   { src: "/review4.jpg", width: 963, height: 101, label: "Composition Client" },
