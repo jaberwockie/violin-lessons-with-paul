@@ -220,12 +220,6 @@ export default function Home() {
                 p: ({ node, children }) => <p className={node.position?.start.line === 1 ? "text-lg text-[#4a4642] mb-6 max-w-2xl mx-auto" : undefined}>{children}</p>,
                 a: (props) => <a href={props.href} target="_blank" rel="noopener noreferrer" className="text-[#7d6128] underline hover:opacity-80">{props.children}</a>,
               }}>{home.bio}</ReactMarkdown>
-              <ul className="mt-6 space-y-2 text-sm text-[#5a5a56] font-sans">
-                <li>MA in Psychology; years in mental health before going full-time</li>
-                <li>Studied with the pedagogue Joy Lee</li>
-                <li>14+ years playing; full-time violinist, composer and writer</li>
-                <li>Performed at weddings, private events and charity concerts</li>
-              </ul>
             </div>
           </div>
         </div>
