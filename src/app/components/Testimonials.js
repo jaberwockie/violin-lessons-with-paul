@@ -39,9 +39,20 @@ export default function Testimonials() {
   return (
     <section className="py-20 px-6 bg-white">
       <div className="max-w-7xl mx-auto text-center">
-        <h2 className="text-3xl font-serif mb-12">
+        <h2 className="text-3xl font-serif mb-3">
           What Students and Clients Say
         </h2>
+        <p className="text-sm text-[#5a5a56] font-sans mb-10">
+          Taken from{" "}
+          <a
+            href="https://www.superprof.co.in/begin-your-violin-journey-with-professional-violinist-with-years-experience-western-classical-music.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1e7a4c] underline underline-offset-2 hover:text-[#185c3a] transition-colors"
+          >
+            my Superprof page
+          </a>
+        </p>
 
         {lightbox && (
           <div
