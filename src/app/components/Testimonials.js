@@ -52,7 +52,7 @@ export default function Testimonials() {
           >
             my Superprof
           </a>{" "}
-          page
+          page and other review platforms.
         </p>
 
         {lightbox && (
