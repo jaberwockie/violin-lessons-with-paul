@@ -51,7 +51,7 @@ export default function Testimonials() {
             className="text-[#1e7a4c] underline underline-offset-2 hover:text-[#185c3a] transition-colors"
           >
             my Superprof
-          </a>
+          </a>{" "}
           page
         </p>
 
